@@ -1,0 +1,32 @@
+FROM ruby:3.2-alpine
+
+# Установка необходимых зависимостей
+RUN apk add --no-cache \
+    build-base \
+    postgresql-dev \
+    tzdata \
+    nodejs \
+    yarn \
+    git \
+    bash \
+    vim
+
+# Создание рабочей директории
+WORKDIR /app
+
+# Установка зависимостей
+COPY Gemfile Gemfile.lock ./
+RUN bundle config set --local without 'production' && \
+    bundle install --jobs 4 --retry 3
+
+# В development режиме остальные файлы будут монтироваться через volume
+
+# Настройка переменных окружения по умолчанию
+ENV RAILS_ENV=${RAILS_ENV:-development} \
+    RAILS_LOG_TO_STDOUT=true
+
+# Открытие порта
+EXPOSE 3001
+
+# Запуск приложения (может быть переопределен в docker-compose)
+CMD ["bundle", "exec", "rails", "server", "-b", "0.0.0.0", "-p", "3001"] 

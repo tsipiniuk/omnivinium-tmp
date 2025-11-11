@@ -1,0 +1,20 @@
+.layout-footer {
+  height: 2rem;
+  padding: 1rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .footer-copyright {
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    letter-spacing: 0.2px;
+    margin-left: 0.5rem;
+  }
+
+  .footer-version {
+    font-size: 0.875rem;
+    color: var(--text-muted-color);
+  }
+}

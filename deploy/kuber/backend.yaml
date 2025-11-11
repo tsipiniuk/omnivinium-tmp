@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-core
+  namespace: omnivinium
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend-core
+  template:
+    metadata:
+      labels:
+        app: backend-core
+    spec:
+      containers:
+        - name: backend-core
+          image: localhost:5000/backend-core:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3001
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: db-credentials
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-core-service
+  namespace: omnivinium
+spec:
+  selector:
+    app: backend-core
+  ports:
+    - port: 3001
+      targetPort: 3001 

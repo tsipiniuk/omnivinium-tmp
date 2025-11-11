@@ -1,0 +1,55 @@
+
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+
+development:
+  <<: *default
+  database: omnivinium_development
+  username: postgres
+  password: postgres
+  host: localhost
+
+test:
+  <<: *default
+  database: omnivinium_test
+  username: postgres
+  password: postgres
+  host: localhost
+
+
+production:
+  <<: *default
+  url: <%= ENV['DATABASE_URL'] %>
+  database: <%= ENV['POSTGRES_DB'] %>
+  username: <%= ENV['POSTGRES_USER'] %>
+  password: <%= ENV['POSTGRES_PASSWORD'] %>
+  host: db
+  
+  cache:
+    <<: *default
+    database: <%= ENV['POSTGRES_DB'] %>_cache
+    username: <%= ENV['POSTGRES_USER'] %>
+    password: <%= ENV['POSTGRES_PASSWORD'] %>
+    host: db
+    migrations_paths: db/cache_migrate
+  
+  queue:
+    <<: *default
+    database: <%= ENV['POSTGRES_DB'] %>_queue
+    username: <%= ENV['POSTGRES_USER'] %>
+    password: <%= ENV['POSTGRES_PASSWORD'] %>
+    host: db
+    migrations_paths: db/queue_migrate
+  
+  cable:
+    <<: *default
+    database: <%= ENV['POSTGRES_DB'] %>_cable
+    username: <%= ENV['POSTGRES_USER'] %>
+    password: <%= ENV['POSTGRES_PASSWORD'] %>
+    host: db
+    migrations_paths: db/cable_migrate
+
+    

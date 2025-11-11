@@ -1,0 +1,74 @@
+{
+    "name": "omnivinium-frontend",
+    "version": "1.0.0",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "serve": "vite preview",
+        "lint:script": "eslint --ext .ts,vue --ignore-path .gitignore .",
+        "lint:style": "stylelint src/**/*.{css,scss,vue}"
+    },
+    "dependencies": {
+        "@chenfengyuan/vue-qrcode": "^2.0.0",
+        "@primeuix/themes": "^1.0.0",
+        "@primevue/themes": "^4.2.4",
+        "@tailwindcss/vite": "^4.0.14",
+        "@vuelidate/core": "^2.0.3",
+        "@vuelidate/validators": "^2.0.3",
+        "axios": "^1.4.0",
+        "chart.js": "^4.4.6",
+        "oidc-client-ts": "^3.1.0",
+        "pinia": "^2.1.7",
+        "postcss": "^8.5.3",
+        "primeflex": "^3.3.1",
+        "primeicons": "^6.0.1",
+        "primevue": "^4.3.2",
+        "qrcode": "^1.5.3",
+        "string-to-color": "^2.2.2",
+        "tailwindcss": "^4.0.14",
+        "tailwindcss-primeui": "^0.5.1",
+        "vue": "^3.5.13",
+        "vue-axios": "^3.5.2",
+        "vue-router": "^4.2.5",
+        "vue-tel-input": "^6.0.5"
+    },
+    "devDependencies": {
+        "@intlify/unplugin-vue-i18n": "^6.0.1",
+        "@primevue/auto-import-resolver": "^4.2.4",
+        "@tailwindcss/postcss": "^4.0.14",
+        "@types/node": "^17.0.8",
+        "@typescript-eslint/eslint-plugin": "^5.31.0",
+        "@typescript-eslint/parser": "^5.31.0",
+        "@vitejs/plugin-vue": "^5.2.1",
+        "@vue/compiler-sfc": "^3.0.5",
+        "@vue/eslint-config-prettier": "^7.0.0",
+        "@vue/eslint-config-typescript": "^11.0.0",
+        "autoprefixer": "^10.4.21",
+        "eslint": "^8.20.0",
+        "eslint-plugin-prettier": "^4.2.1",
+        "eslint-plugin-vue": "^9.3.0",
+        "husky": "^8.0.1",
+        "lint-staged": "^13.0.3",
+        "postcss-import": "^16.1.0",
+        "prettier": "^2.7.1",
+        "sass": "^1.54.4",
+        "stylelint": "^14.10.0",
+        "stylelint-config-recommended": "^9.0.0",
+        "stylelint-config-standard": "^27.0.0",
+        "typescript": "^4.3.2",
+        "unplugin-vue-components": "^0.27.5",
+        "vite": "^6.0.3",
+        "vue-i18n": "^10.0.5"
+    },
+    "husky": {
+        "hooks": {
+            "pre-commit": "lint-staged"
+        }
+    },
+    "lint-staged": {
+        "*.{ts,vue}": "eslint --fix",
+        "*.{css,scss,vue}": "stylelint --fix",
+        "*": "prettier -w -u"
+    },
+    "packageManager": "yarn@4.7.0+sha512.5a0afa1d4c1d844b3447ee3319633797bcd6385d9a44be07993ae52ff4facabccafb4af5dcd1c2f9a94ac113e5e9ff56f6130431905884414229e284e37bb7c9"
+}

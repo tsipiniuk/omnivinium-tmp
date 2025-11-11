@@ -1,0 +1,35 @@
+.customer-badge {
+  border-radius: 2px;
+  padding: 0.25em 0.5rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .3px;
+  &.status-st_employee,
+  &.status-st_open,
+  &.state-s_accepted,
+  &.status-refurbished {
+    background-color: #c8e6c9;
+    color: #256029;
+  }
+  &.status-st_repair,
+  &.status-under_repair {
+    background-color: #ffd8b2;
+    color: #805b36;
+  }
+  &.status-st_in_stock,
+  &.state-s_new{
+    background-color: #b3e5fc;
+    color: #23547b;
+  }
+  &.status-st_storage,
+  .status-st_received {
+    background-color: #eccfff;
+    color: #694382;
+  }
+  &.status-st_for_write_off,
+  &.status-st_closed {
+    background-color: #ffcdd2;
+    color: #c63737;
+  }
+}

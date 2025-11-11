@@ -1,0 +1,138 @@
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE and Editor Files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.tmproj
+*.tmproject
+tmtags
+.project
+.metadata
+.classpath
+.c9/
+*.launch
+.settings/
+
+# Environment Variables (global patterns, subdirs handle specifics)
+.env
+.env.*
+!.env.example
+
+# Logs (global patterns, subdirs handle specifics)
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Next.js build output
+.next
+
+# Gatsby files
+.cache/
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# Database (global patterns)
+*.db
+*.sqlite
+*.sqlite3
+
+# Docker
+.dockerignore
+
+# Kubernetes
+*.yaml.bak
+*.yml.bak
+
+# Build artifacts (global patterns)
+build/
+*.min.js
+*.min.css
+
+# Certificates
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+
+# Local development
+.local
+.development
+
+# Testing
+test-results/
+playwright-report/
+test-results.xml
+
+# Miscellaneous
+.tmp/
+.temp/
+
+# Monorepo specific
+# Dependency directories are handled by subdir .gitignores
+# Build outputs are handled by subdir .gitignores
+# Ruby/Rails specifics are handled by backend/.gitignore
+# Node.js specifics are handled by frontend/.gitignore

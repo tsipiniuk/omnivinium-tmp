@@ -1,0 +1,13 @@
+.layout-sidebar-dark {
+    --d-sidebar-bg-color: #183240;
+    --d-sidebar-bg-color-alt: #183240;
+    --d-sidebar-border: 1px solid var(--p-surface-700);
+    --d-app-name-color: var(--p-surface-0);
+    --d-menu-separator-border: 1px solid var(--p-surface-700);
+    --d-menuitem-root-text-color: var(--p-surface-500);
+    --d-menuitem-text-color: var(--p-surface-300);
+    --d-menuitem-hover-bg: rgba(255, 255, 255, 0.10);
+    --d-menuitem-active-bg: rgba(255, 255, 255, 0.15);
+    --d-menuitem-active-text-color: var(--p-surface-0);
+    --d-menuitem-focus-shadow: 0 0 0 1px var(--p-primary-50);
+}

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: omnivinium
+data:
+  RAILS_ENV: "development"
+  RAILS_MAX_THREADS: "5"
+  RAILS_SERVE_STATIC_FILES: "true"
+  VITE_API_URL: "http://backend-core-service:3001" 
