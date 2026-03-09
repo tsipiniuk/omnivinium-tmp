@@ -22,7 +22,6 @@
           :global-filter-fields="[
           'first_name',
           'middle_name',
-          'middle_name',
           'email',
         ]"
       >
@@ -78,7 +77,7 @@
 
 <script setup>
 import {ref, onMounted} from 'vue'
-import UserService from '../../services/UserService'
+import UserService from '@/services/UserService'
 import {useRouter} from 'vue-router'
 import {FilterMatchMode} from '@primevue/core/api'
 import {useConfirm} from 'primevue/useconfirm'
@@ -87,7 +86,7 @@ import {useI18n} from 'vue-i18n'
 const router = useRouter()
 const {t} = useI18n({useScope: 'global'})
 const loading = ref(false)
-const users = ref(null)
+const users = ref([])
 const params = ref({})
 const confirm = useConfirm()
 
@@ -97,12 +96,12 @@ onMounted(() => {
 
 const loadData = async () => {
   loading.value = true
-  await new UserService()
-      .getUsers(params)
-      .then((res) => {
-        users.value = res.data
-      })
-      .finally(() => (loading.value = false))
+  try {
+    const res = await UserService.getUsers(params.value)
+    users.value = res.data
+  } finally {
+    loading.value = false
+  }
 }
 
 const editUser = (user) => {
@@ -120,10 +119,9 @@ const confirmDeleteObject = (object) => {
     acceptClass: 'p-button-danger',
     acceptLabel: t('yes'),
     rejectLabel: t('no'),
-    accept: () => {
-      new UserService().deleteUser(object.uuid).then(() => {
-        users.value = users.value.filter((val) => val.uuid !== object.uuid)
-      })
+    accept: async () => {
+      await UserService.deleteUser(object.uuid)
+      users.value = users.value.filter((val) => val.uuid !== object.uuid)
     },
   })
 }

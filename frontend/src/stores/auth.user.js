@@ -3,102 +3,48 @@ import AuthService from '@/services/AuthService'
 import UserService from '@/services/UserService'
 import router from '@/router'
 
-const user = JSON.parse(localStorage.getItem('user'))
-
-const initialState = user
-  ? { status: { loggedIn: true }, user }
-  : { status: { loggedIn: false }, user: {} }
-
 export const useAuthUserStore = defineStore('authUser', {
-  state: () => initialState,
+  state: () => ({
+    user: JSON.parse(localStorage.getItem('user') || 'null'),
+    status: { loggedIn: !!localStorage.getItem('token') },
+  }),
+
   getters: {
-    fullName: (state) => `${state?.user?.last_name} ${state?.user?.first_name}`,
-    // companyName: (state) => `${state?.user?.company?.name}`,
-    // role: (state) => state?.user?.role,
-    userObject: (state) => state?.user,
+    fullName: (state) => `${state.user?.last_name ?? ''} ${state.user?.first_name ?? ''}`.trim(),
+    userObject: (state) => state.user,
+    can: (state) => (code) => {
+      if (state.user?.role?.is_full_access) return true
+      return state.user?.granted_codes?.includes(code) ?? false
+    },
+    isAdmin: (state) =>
+      state.user?.role?.is_full_access ||
+      state.user?.role?.role_type === 'ADMINISTRATOR',
   },
 
   actions: {
-    login(user) {
-      return new AuthService()
-        .login(user)
-        .then((response) => {
-          if (response.headers.authorization) {
-            const user = JSON.stringify(response.data)
-            this.status.loggedIn = true
-            this.user = response.data
-            localStorage.setItem('token', response.headers.authorization)
-            localStorage.setItem('user', user)
-            localStorage.setItem('locale', response.data.locale)
-          }
-        })
-        .catch((error) => {
-          this.status.loggedIn = false
-          this.user = {}
-          throw error.response
-        })
+    async login(credentials) {
+      const response = await AuthService.login(credentials)
+      const { token, user } = response.data
+      this.user = user
+      this.status.loggedIn = true
+      localStorage.setItem('token', token)
+      localStorage.setItem('user', JSON.stringify(user))
+      if (user.locale) localStorage.setItem('locale', user.locale)
     },
 
     logout() {
-      localStorage.removeItem('user')
-      localStorage.removeItem('token')
+      AuthService.logout().catch(() => {})
+      this.user = null
       this.status.loggedIn = false
-      this.user = {}
-      new AuthService().logout()
+      localStorage.removeItem('token')
+      localStorage.removeItem('user')
       router.push('/login')
-    },
-
-    register(user) {
-      return new AuthService().register(user).then(
-        (response) => {
-          if (response.headers.authorization) {
-            const user = JSON.stringify(response.data)
-            this.status.loggedIn = true
-            this.user = response.data
-            localStorage.setItem('token', response.headers.authorization)
-            localStorage.setItem('user', user)
-            localStorage.setItem('locale', response.data.locale)
-          }
-        },
-        (error) => {
-          this.status.loggedIn = false
-          this.user = {}
-          throw error.response
-        }
-      )
     },
 
     updateProfile(user) {
       localStorage.setItem('user', JSON.stringify(user))
-      localStorage.setItem('locale', user.locale)
-      return new UserService().updateUser(user.uuid, user)
-    },
-
-    updateCompany(company) {
-      Object.assign(this.user.company, company)
-      this.user.company_attributes = company
-      localStorage.setItem('user', JSON.stringify(this.user))
-      return new UserService().updateUser(this.user.uuid, this.user)
-    },
-
-    updatePassword({ token, password }) {
-      return new AuthService()
-        .updatePassword(token, password)
-        .then((response) => {
-          if (response.headers.authorization) {
-            const user = JSON.stringify(response.data)
-            this.status.loggedIn = true
-            this.user = response.data
-            localStorage.setItem('token', response.headers.authorization)
-            localStorage.setItem('user', user)
-            localStorage.setItem('locale', response.data.locale)
-          }
-        })
-        .catch((error) => {
-          this.status.loggedIn = false
-          this.user = {}
-          throw error.response
-        })
+      if (user.locale) localStorage.setItem('locale', user.locale)
+      return UserService.updateUser(user.id, user)
     },
   },
 })

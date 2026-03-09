@@ -24,11 +24,17 @@
 # Any libraries that use a connection pool or another resource pool should
 # be configured to provide at least as many connections as the number of
 # threads. This includes Active Record's `pool` parameter in `database.yml`.
+threads_min   = ENV.fetch("RAILS_MIN_THREADS", ENV.fetch("RAILS_MAX_THREADS", 3))
 threads_count = ENV.fetch("RAILS_MAX_THREADS", 3)
-threads threads_count, threads_count
+threads threads_min, threads_count
 
-# Specifies the `port` that Puma will listen on to receive requests; default is 3000.
-port ENV.fetch("PORT", 3000)
+workers ENV.fetch("WEB_CONCURRENCY", 1)
+
+if ENV["BIND_ON"]
+  bind ENV["BIND_ON"]
+else
+  port ENV.fetch("PORT", 3001)
+end
 
 # Allow puma to be restarted by `bin/rails restart` command.
 plugin :tmp_restart

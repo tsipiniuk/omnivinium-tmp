@@ -27,6 +27,7 @@ declare module 'vue' {
     RadioButton: typeof import('primevue/radiobutton')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    Select: typeof import('primevue/select')['default']
     SelectButton: typeof import('primevue/selectbutton')['default']
     Spinner: typeof import('./src/components/ui/Spinner.vue')['default']
     Toast: typeof import('primevue/toast')['default']

@@ -28,4 +28,10 @@
 #       enabled: "ON"
 
 en:
-  hello: "Hello world"
+  errors:
+    forbidden: "You do not have permission to perform this action"
+  roles:
+    cannot_edit_system_role: "System roles cannot be edited"
+    cannot_delete_system_role: "System roles cannot be deleted"
+    replacement_role_required: "A replacement role must be specified before deleting a role with users"
+    copy_of: "Copy of %{name}"

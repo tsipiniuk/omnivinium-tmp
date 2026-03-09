@@ -41,17 +41,30 @@
     "i_remember": "Я пам'ятаю свій пароль. Увійти."
   },
 
+  "employee": {
+    "notification": {
+      "success_profile_updated": "Профіль успішно оновлено",
+      "error_profile_updated": "Помилка оновлення профілю"
+    }
+  },
+
   "notifications": {
     "errors": {
       "connection": "Немає з'єднання з сервером",
       "badRequest": "Неправильний запит",
       "server": "Внутрішня помилка сервера",
-      "unknown": "Сталася невідома помилка"
+      "unknown": "Сталася невідома помилка",
+      "forbidden": "Доступ заборонено",
+      "unprocessable": "Помилка валідації"
     },
     "success": {
       "saved": "Дані успішно збережено"
     }
   },
+
+  "nodata": "Дані відсутні",
+  "search": "Пошук",
+  "created_at": "Дата створення",
 
   "page_not_found": "Сторінка не знайдено",
   "confirmation_remove": "Ви дійсно хочете видалити цей запис?",

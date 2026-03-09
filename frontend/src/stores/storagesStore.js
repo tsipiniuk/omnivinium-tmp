@@ -9,12 +9,12 @@ export const useStoragesStore = defineStore('storages', () => {
 
     async function fillData() {
         loading.value = true
-        await new StorageService()
-            .getStorages()
-            .then((res) => {
-                storages.value = res.data
-            })
-            .finally(() => (loading.value = false))
+        try {
+            const res = await new StorageService().getStorages()
+            storages.value = res.data
+        } finally {
+            loading.value = false
+        }
     }
 
     return { storages, loading, fillData }

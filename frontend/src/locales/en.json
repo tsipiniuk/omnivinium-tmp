@@ -41,17 +41,30 @@
         "i_remember": "I remember my password. Log in."
     },
 
+  "employee": {
+    "notification": {
+      "success_profile_updated": "Profile updated successfully",
+      "error_profile_updated": "Failed to update profile"
+    }
+  },
+
   "notifications": {
     "errors": {
       "connection": "No connection to server",
       "badRequest": "Bad request",
       "server": "Internal server error",
-      "unknown": "An unknown error occurred"
+      "unknown": "An unknown error occurred",
+      "forbidden": "Access denied",
+      "unprocessable": "Validation error"
     },
     "success": {
       "saved": "Data saved successfully"
     }
   },
+
+  "nodata": "No data available",
+  "search": "Search",
+  "created_at": "Created At",
 
   "page_not_found": "Page not found",
   "confirmation_remove": "Do you really want to delete this record?",

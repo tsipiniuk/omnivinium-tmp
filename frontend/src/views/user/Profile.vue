@@ -41,7 +41,7 @@
         </div>
         <div>
           <label for="last-name">{{ $t('locale') }}</label>
-          <Dropdown
+          <Select
               v-model="user.locale"
               :options="allLocales"
               optionValue="lang"
@@ -72,31 +72,20 @@
 import {useAuthUserStore} from '@/stores/auth.user'
 import {allLocales} from '@/plugins/i18n'
 import {storeToRefs} from 'pinia'
-import {useToast} from 'primevue/usetoast'
-import {useI18n} from 'vue-i18n'
+import {useNotificationStore} from '@/stores/notification'
 
 const authUserStore = useAuthUserStore()
 const {user} = storeToRefs(authUserStore)
-const toast = useToast()
-const {t} = useI18n({useScope: 'global'})
+const notify = useNotificationStore()
 
 const onSubmit = () => {
   authUserStore
       .updateProfile(user.value)
       .then(() => {
-        toast.add({
-          severity: 'success',
-          detail: t('employee.notification.success_profile_updated'),
-          life: 3000,
-        })
+        notify.success('employee.notification.success_profile_updated')
       })
       .catch(() => {
-        toast.add({
-          severity: 'error',
-          summary: 'Error Message',
-          detail: t('employee.notification.error_profile_updated'),
-          life: 3000,
-        })
+        notify.error('employee.notification.error_profile_updated')
       })
 }
 </script>

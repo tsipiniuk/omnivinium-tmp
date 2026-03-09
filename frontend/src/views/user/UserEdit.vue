@@ -79,7 +79,7 @@
       <div class="flex items-end justify-end mt-6">
         <Button
             icon="pi pi-check"
-            label="Зберегти"
+            :label="$t('save')"
             type="submit"
         />
       </div>
@@ -125,25 +125,22 @@ export default defineComponent({
     })
 
     const fetchUser = async () => {
-      await new UserService().getUser(id.value).then((res) => {
-        form.first_name = res.first_name
-        form.last_name = res.last_name
-        form.middle_name = res.middle_name
-        form.email = res.email
-        form.edocs_key = res.edocs_key
-      })
+      const res = await UserService.getUser(id.value)
+      const user = res.data ?? res
+      form.first_name = user.first_name
+      form.last_name = user.last_name
+      form.middle_name = user.middle_name
+      form.email = user.email
+      form.edocs_key = user.edocs_key
     }
 
     const onSubmit = async () => {
       if (id.value) {
-        await new UserService().updateUser(id.value, form).then(() => {
-          router.push({name: 'users'})
-        })
+        await UserService.updateUser(id.value, form)
       } else {
-        await new UserService().setUser(form).then(() => {
-          router.push({name: 'users'})
-        })
+        await UserService.createUser(form)
       }
+      router.push({ name: 'users' })
     }
 
     return {form, onSubmit}

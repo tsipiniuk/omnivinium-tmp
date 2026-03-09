@@ -1,27 +1,11 @@
-import { http, handleResponse } from './HttpCommon'
+import http, { handleResponse } from './HttpCommon'
 
-export default class UserService {
-  getUsers(params) {
-    return handleResponse(http.get('/users', { params }))
-  }
+const BASE = '/api/v1/users'
 
-  setUser(user) {
-    return handleResponse(http.post('/users', { user }))
-  }
-
-  getUser(id) {
-    return handleResponse(http.get(`/users/${id}`))
-  }
-
-  updateUser(id, user) {
-    return handleResponse(http.put(`/users/${id}`, { user }))
-  }
-
-  deleteUser(id) {
-    return handleResponse(http.delete(`/users/${id}`))
-  }
-
-  getRoles() {
-    return handleResponse(http.get('/users/roles'))
-  }
+export default {
+  getUsers:   (params) => handleResponse(http.get(BASE, { params })),
+  getUser:    (id)     => handleResponse(http.get(`${BASE}/${id}`)),
+  createUser: (user)   => handleResponse(http.post(BASE, { user })),
+  updateUser: (id, user) => handleResponse(http.put(`${BASE}/${id}`, { user })),
+  deleteUser: (id)     => handleResponse(http.delete(`${BASE}/${id}`)),
 }

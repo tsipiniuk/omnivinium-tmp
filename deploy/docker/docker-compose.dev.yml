@@ -1,7 +1,9 @@
 services:
   frontend:
     build:
-      context: ../../frontend
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.frontend
+      target: dev
     ports:
       - "3000:5173"
     volumes:
@@ -10,10 +12,11 @@ services:
     env_file:
       - .env.development
     restart: unless-stopped
-    
+
   backend-core:
     build:
       context: ../../backend/Core
+      dockerfile: ../../deploy/docker/Dockerfile.backend
     ports:
       - "3001:3001"
     volumes:
@@ -24,13 +27,14 @@ services:
     depends_on:
       - db
     restart: unless-stopped
-    
+
   db:
     image: postgres:17-alpine
     volumes:
       - postgres_dev_data:/var/lib/postgresql/data
-    env_file:
-      - .env.development
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
     ports:
       - "5432:5432"
     restart: unless-stopped
